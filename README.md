@@ -5,8 +5,6 @@
 ### Know it. Explain it. Master it.
 
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3-blue?style=for-the-badge&logo=python&logoColor=white)
-![DevOps](https://img.shields.io/badge/Project-DevOps-green?style=for-the-badge)
 
 **🎲 Spin a topic** ・ **🔍 Research it** ・ **🎤 Explain it**
 
