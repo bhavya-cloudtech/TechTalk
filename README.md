@@ -71,11 +71,16 @@ Topic selection and preparation before speaking are not included in the timed pr
 | 1-minute speaking countdown | ✅ Done |
 | Web interface | 🗓️ Planned |
 
+
 ## 📚 Topic Categories
 
-`☁️ Cloud` `♾️ DevOps` `🐧 Linux` `🌐 Networking`
-`🔐 Cybersecurity` `🗄️ Databases` `🐳 Docker`
-`☸️ Kubernetes` `🏗️ System Design` `💻 Programming`
+**Available now:**
+
+`🐧 Linux` `🌐 Networking` `☁️ AWS` `♾️ DevOps` `🔐 Security`
+
+**Coming soon:**
+
+`🗄️ Databases` `🐳 Docker` `☸️ Kubernetes` `🏗️ System Design` `💻 Programming`
 
 ## 🚀 Getting Started
 
