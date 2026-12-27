@@ -1,7 +1,7 @@
 import random
 import sys
 import timer
-
+import topics
 
 #Introduction to App and welcome message
 def welcome():
@@ -32,37 +32,19 @@ speaking_time = get_duration("speaking time", 1, 3)
 
 category = "DevOps"
 difficulty_level = "Beginner"
-topics = ["What is Docker?",
-          "What is Kubernetes?",
-          "What is CI/CD?",
-          "What is GitOps?",
-          "What is Infrastructure as Code?",
-          "What is Observability?",
-          "What is Microservices Architecture?",
-          "What is Serverless Computing?",
-          "What is Cloud Computing?",
-          "What is DevSecOps?",
-          "What is Continuous Integration?",
-          "What is Continuous Delivery?",
-          "What is Continuous Deployment?",
-          "What is a Monolithic Architecture?"]
 
 research_seconds = research_time * 60
 speaking_seconds = speaking_time * 60
 
-
-print(f"Research Time: {research_time} minutes")
-print(f"Speaking Time: {speaking_time} minutes")
-print(f"Research Time in Seconds: {research_seconds}")
-print(f"Speaking Time in Seconds: {speaking_seconds}")
-print(f"Category: {category}")
-print(f"Difficulty Level: {difficulty_level}")
-
 # Generating random topic for impromtu tech talk
-selected_topic = random.choice(topics) 
+selected_category = topics.get_category_choice(topics.technical_topics)
+selected_topic = random.choice(topics.technical_topics[selected_category])
+
+
 
 print("-------------------------")
-print(f"Selected Topic: {selected_topic}")
+print("Selected Category:", selected_category.title())
+print("Selected Topic:", selected_topic)
 print("-------------------------")
 
 input("Press Enter to start the research timer...")
