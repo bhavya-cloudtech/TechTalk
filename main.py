@@ -1,35 +1,31 @@
 import random
 import sys
 
-app_name ="Welcome to TechTalk!"
-tagline = "Know it. Explain it. Master it."
-print(app_name)
-print(tagline)
+def welcome():
+    print("Welcome to TechTalk!")
+    print("Know it. Explain it. Master it.")
 
+welcome()
 
-#checking if the research time is between 5 and 10 minutes
-while True:
-    try:
-        research_time = int(input("Enter the research time in minutes: "))
+#validate the activity duration  
+def validate_duration(duration, minimum, maximum):
+    return minimum <= duration <= maximum
 
-        if research_time >= 5 and research_time <= 10:
-            break
-        else:
-            print("Research time should be between 5 and 10 minutes.")
-    except ValueError:
-        print("Please enter a valid integer for research time.")
+        
+#get and validate user input fo activity duration
+def get_duration(activity, minimum, maximum):
+    while True:
+        try:
+            duration = int(input(f"Enter the {activity} in minutes: "))
+            if validate_duration(duration, minimum, maximum):
+                return duration
+            else:
+                print(f"{activity.capitalize()} should be between {minimum} and {maximum} minutes.")
+        except ValueError:
+            print(f"Please enter a valid integer for {activity}.")
 
-#checking if the speaking time is between 1 and 3 minutes
-while True:
-    try:
-        speaking_time = int(input("Enter the speaking time in minutes: "))
-
-        if speaking_time >= 1 and speaking_time <= 3:
-            break
-        else:
-            print("Speaking time should be between 1 and 3 minutes.")
-    except ValueError:
-        print("Please enter a valid integer for speaking time.")
+research_time = get_duration("research time", 5, 10)
+speaking_time = get_duration("speaking time", 1, 3)
 
 category = "DevOps"
 difficulty_level = "Beginner"
