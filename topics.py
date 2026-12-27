@@ -29,21 +29,32 @@ technical_topics = {
 }
 
 
-def get_category_choice(technical_topics):
+def get_all_topics(technical_topics):
+    all_topics = []
+    for questions in technical_topics.values():
+        all_topics.extend(questions)
+    return all_topics
 
-    print ("Select a category for the impromptu tech talk:")
-    for number, category in enumerate(technical_topics, start=1):
-        print(number, category.title())
+all_topics = get_all_topics(technical_topics)
 
+def select_random_topic(all_topics):
+    previous_topic = None
     while True:
-        try:
-            category_choice = int(input("Select a category by entering the corresponding number: "))
-            if 1 <= category_choice <= len(technical_topics):
-                selected_category = list(technical_topics)[category_choice - 1]
-                return selected_category
-            else:
-                print(f"Please enter a number between 1 and {len(technical_topics)}.")
-        except ValueError:
-            print("Invalid input. Please enter a valid integer.")
+        selected_topic = random.choice(all_topics)
+
+        if len(all_topics) > 1 and selected_topic == previous_topic: continue
+        previous_topic = selected_topic
+
+        print(selected_topic)
+
+        user_input = input("1. Accept the topic\n2. Spin again\nEnter your choice: ")
+        
+        while user_input not in ["1", "2"]:
+            user_input = input("Invalid input. Please enter 1 or 2. ")
+
+        if user_input == "1":
+            return selected_topic 
+
+
 
 
