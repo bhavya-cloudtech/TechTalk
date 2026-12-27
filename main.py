@@ -24,6 +24,8 @@ print(f"Speaking Time: {divmod(SPEAKING_DURATION, 60)[0]} minutes")
 print("Research Timer Started!")
 timer.countdown_timer(RESEARCH_DURATION)
 
+print("\nTake a moment to organize your thoughts.")
+input("Press Enter when you are ready to speak...")
 
 print("Speaking Timer Started!")
 timer.countdown_timer(SPEAKING_DURATION)
