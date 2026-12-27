@@ -1,6 +1,9 @@
 import random
 import sys
+import timer
 
+
+#Introduction to App and welcome message
 def welcome():
     print("Welcome to TechTalk!")
     print("Know it. Explain it. Master it.")
@@ -61,3 +64,15 @@ selected_topic = random.choice(topics)
 print("-------------------------")
 print(f"Selected Topic: {selected_topic}")
 print("-------------------------")
+
+input("Press Enter to start the research timer...")
+
+print("Research Timer Started!")
+timer.countdown_timer(research_seconds)
+
+input("Press Enter when you are ready to speak")
+
+print("Speaking Timer Started!")
+timer.countdown_timer(speaking_seconds)
+
+print("Practice session Completed!")
