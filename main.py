@@ -19,15 +19,15 @@ while True:
     except ValueError:
         print("Please enter a valid integer for research time.")
 
-#checking if the speaking time is between 1 and 5 minutes
+#checking if the speaking time is between 1 and 3 minutes
 while True:
     try:
         speaking_time = int(input("Enter the speaking time in minutes: "))
 
-        if speaking_time >= 1 and speaking_time <= 5:
+        if speaking_time >= 1 and speaking_time <= 3:
             break
         else:
-            print("Speaking time should be between 1 and 5 minutes.")
+            print("Speaking time should be between 1 and 3 minutes.")
     except ValueError:
         print("Please enter a valid integer for speaking time.")
 
