@@ -1,8 +1,8 @@
 import timer
 import topics
 
-RESEARCH_DURATION = 10 * 60 
-SPEAKING_DURATION = 1 * 60
+RESEARCH_DURATION = 10 * 60  
+SPEAKING_DURATION = 1 * 60 
 
 def main():
 
