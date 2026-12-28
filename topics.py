@@ -1,4 +1,6 @@
 import random
+import json
+from pathlib import Path
 
 technical_topics = {
     "linux": [
@@ -28,15 +30,40 @@ technical_topics = {
     ]
 }
 
+# Find topics.json in the same folder as this file
+BASE_DIR = Path(__file__).resolve().parent
+JSON_PATH = BASE_DIR / "topics.json"
 
+# Load technical questions from the JSON file
+def load_topics():
+    try:
+        with open(JSON_PATH, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        raise SystemExit("Error: topics.json file not found.")
+
+    except json.JSONDecodeError:
+        raise SystemExit("Error: Invalid JSON format in topics.json.")
+
+
+technical_topics = load_topics()
+
+
+# Flatten the categorized questions into a single list
 def get_all_topics(technical_topics):
     all_topics = []
     for questions in technical_topics.values():
         all_topics.extend(questions)
     return all_topics
 
-all_topics = get_all_topics(technical_topics)
 
+
+all_topics = get_all_topics(technical_topics)
+if not all_topics:
+    raise SystemExit("Error: No technical questions available.")
+
+
+# Select a random question and handle user choices
 def select_random_topic(all_topics):
     previous_topic = None
     while True:
